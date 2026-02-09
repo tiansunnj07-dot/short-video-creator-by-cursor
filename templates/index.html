@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对话视频生成器</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 对话视频生成器</h1>
+            <p class="subtitle">上传角色抠图（张嘴/闭嘴）和背景，自动读取本地剧本，一键生成视频</p>
+        </header>
+
+        <!-- API 状态 -->
+        <section class="card">
+            <h2>🔑 MiniMax API</h2>
+            {% if has_api_key %}
+            <div class="api-status api-ok">
+                <span>✅ API Key 和 Group ID 已从 <code>.env</code> 文件加载</span>
+            </div>
+            {% else %}
+            <div class="api-status api-missing">
+                <span>❌ 请在项目根目录 <code>.env</code> 文件中配置 MINIMAX_API_KEY 和 MINIMAX_GROUP_ID</span>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- 素材上传区 -->
+        <section class="card">
+            <h2>🖼️ 素材上传</h2>
+            <p class="section-hint">每个角色需要两张图：一张闭嘴、一张张嘴（PNG 透明背景），程序会在说话时自动做嘴巴开合动画</p>
+            <div class="upload-grid upload-grid-5">
+                <!-- A角闭嘴 -->
+                <div class="upload-item">
+                    <label>A角 闭嘴</label>
+                    <div class="upload-zone" id="dropZoneAClosed" data-field="char_a_closed">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">😶</span>
+                            <span>点击或拖拽</span>
+                            <span class="upload-hint">闭嘴 PNG</span>
+                        </div>
+                        <img class="preview-img" id="previewAClosed" style="display:none;">
+                        <input type="file" id="fileAClosed" accept="image/*" hidden>
+                    </div>
+                </div>
+                <!-- A角张嘴 -->
+                <div class="upload-item">
+                    <label>A角 张嘴</label>
+                    <div class="upload-zone" id="dropZoneAOpen" data-field="char_a_open">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">😮</span>
+                            <span>点击或拖拽</span>
+                            <span class="upload-hint">张嘴 PNG</span>
+                        </div>
+                        <img class="preview-img" id="previewAOpen" style="display:none;">
+                        <input type="file" id="fileAOpen" accept="image/*" hidden>
+                    </div>
+                </div>
+                <!-- B角闭嘴 -->
+                <div class="upload-item">
+                    <label>B角 闭嘴</label>
+                    <div class="upload-zone" id="dropZoneBClosed" data-field="char_b_closed">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">😶</span>
+                            <span>点击或拖拽</span>
+                            <span class="upload-hint">闭嘴 PNG</span>
+                        </div>
+                        <img class="preview-img" id="previewBClosed" style="display:none;">
+                        <input type="file" id="fileBClosed" accept="image/*" hidden>
+                    </div>
+                </div>
+                <!-- B角张嘴 -->
+                <div class="upload-item">
+                    <label>B角 张嘴</label>
+                    <div class="upload-zone" id="dropZoneBOpen" data-field="char_b_open">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">😮</span>
+                            <span>点击或拖拽</span>
+                            <span class="upload-hint">张嘴 PNG</span>
+                        </div>
+                        <img class="preview-img" id="previewBOpen" style="display:none;">
+                        <input type="file" id="fileBOpen" accept="image/*" hidden>
+                    </div>
+                </div>
+                <!-- 背景图 -->
+                <div class="upload-item">
+                    <label>背景图</label>
+                    <div class="upload-zone" id="dropZoneBG" data-field="background">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">🏞️</span>
+                            <span>点击或拖拽</span>
+                            <span class="upload-hint">JPG / PNG</span>
+                        </div>
+                        <img class="preview-img" id="previewBG" style="display:none;">
+                        <input type="file" id="fileBG" accept="image/*" hidden>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 本地剧本信息展示区 -->
+        <section class="card">
+            <h2>📝 对话剧本 <span style="font-size: 0.75em; color: #888;">（读取自本地 <code>对话剧本.json</code>）</span></h2>
+
+            {% if script_error %}
+            <div class="script-error">
+                <p>❌ {{ script_error }}</p>
+                <p>请在项目根目录创建或修正 <code>对话剧本.json</code> 文件后刷新页面。</p>
+            </div>
+            {% elif script_info %}
+            <div class="script-summary">
+                <div class="script-meta">
+                    <span><strong>标题：</strong>{{ script_info.title }}</span>
+                    <span><strong>A角音色：</strong><code>{{ script_info.voice_A }}</code></span>
+                    <span><strong>B角音色：</strong><code>{{ script_info.voice_B }}</code></span>
+                    <span><strong>对话条数：</strong>{{ script_info.dialogue_count }} 条</span>
+                </div>
+                <div class="script-preview">
+                    <h4>剧本预览（前 5 条）：</h4>
+                    <div class="dialogue-list">
+                        {% for d in script_info.preview %}
+                        <div class="dialogue-item {{ 'dialogue-a' if d.role == 'A' else 'dialogue-b' }}">
+                            <span class="role-tag">{{ d.role }}角</span>
+                            <span class="dialogue-text">{{ d.text }}</span>
+                            <span class="emotion-tag">{{ d.emotion }}</span>
+                        </div>
+                        {% endfor %}
+                        {% if script_info.dialogue_count > 5 %}
+                        <div class="dialogue-more">…… 还有 {{ script_info.dialogue_count - 5 }} 条对话</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- 生成控制区 -->
+        <section class="card">
+            <h2>🎬 生成视频</h2>
+            <div class="generate-controls">
+                <button class="btn btn-primary btn-large" id="generateBtn" onclick="startGenerate()">
+                    🚀 开始生成
+                </button>
+            </div>
+
+            <!-- 进度区 -->
+            <div id="progressSection" class="progress-section" style="display:none;">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p class="progress-text" id="progressText">准备中...</p>
+                <p class="progress-hint" id="progressHint">
+                    ⏳ 语音按「角色+语气」分组批量合成，大幅减少 API 调用次数
+                </p>
+            </div>
+
+            <!-- 结果区 -->
+            <div id="resultSection" class="result-section" style="display:none;">
+                <h3>✅ 视频已生成！</h3>
+                <video id="videoPreview" controls class="video-preview"></video>
+                <div class="result-actions">
+                    <button class="btn btn-primary" id="downloadBtn" onclick="downloadVideo()">
+                        💾 下载视频
+                    </button>
+                </div>
+            </div>
+
+            <!-- 错误区 -->
+            <div id="errorSection" class="error-section" style="display:none;">
+                <h3>❌ 生成失败</h3>
+                <p id="errorText"></p>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Python 虚拟环境
+venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 用户上传的文件
+uploads/
+
+# 输出文件
+output/
+
+# 系统文件
+.DS_Store

@@ -1,0 +1,440 @@
+/* ========== 基础样式 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2em;
+    margin-bottom: 8px;
+}
+
+header .subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* ========== 卡片 ========== */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+    margin-bottom: 16px;
+    font-size: 1.2em;
+    color: #444;
+}
+
+/* ========== 表单 ========== */
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.95em;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* ========== 文件上传 ========== */
+.section-hint {
+    margin-bottom: 14px;
+    font-size: 0.9em;
+    color: #888;
+}
+
+.upload-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.upload-grid-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.upload-item label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.upload-zone {
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-zone:hover, .upload-zone.dragover {
+    border-color: #667eea;
+    background: #f8f7ff;
+}
+
+.upload-zone.has-file {
+    border-style: solid;
+    border-color: #667eea;
+}
+
+.upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #999;
+}
+
+.upload-icon {
+    font-size: 2em;
+}
+
+.upload-hint {
+    font-size: 0.8em;
+    color: #bbb;
+}
+
+.preview-img {
+    max-width: 100%;
+    max-height: 140px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+/* ========== API 状态 ========== */
+.api-status {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95em;
+}
+
+.api-ok {
+    background: #f0fff4;
+    border: 1px solid #9ae6b4;
+    color: #276749;
+}
+
+.api-missing {
+    background: #fff5f5;
+    border: 1px solid #feb2b2;
+    color: #c53030;
+}
+
+.api-status code {
+    background: rgba(0,0,0,0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* ========== 剧本信息展示 ========== */
+.script-error {
+    background: #fff5f5;
+    border: 1px solid #feb2b2;
+    border-radius: 8px;
+    padding: 16px;
+    color: #c53030;
+}
+
+.script-error code {
+    background: #fed7d7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.script-summary {
+    /* wrapper for meta + preview */
+}
+
+.script-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #f7f8fa;
+    border-radius: 8px;
+    font-size: 0.95em;
+}
+
+.script-meta code {
+    background: #eef;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: #5a3e9e;
+}
+
+.script-preview h4 {
+    font-size: 0.95em;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.dialogue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dialogue-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.dialogue-a {
+    background: #eef6ff;
+    border-left: 3px solid #4a90d9;
+}
+
+.dialogue-b {
+    background: #fef6ee;
+    border-left: 3px solid #d97e4a;
+}
+
+.role-tag {
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 0.85em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: white;
+}
+
+.dialogue-a .role-tag {
+    background: #4a90d9;
+}
+
+.dialogue-b .role-tag {
+    background: #d97e4a;
+}
+
+.dialogue-text {
+    flex: 1;
+    color: #444;
+}
+
+.emotion-tag {
+    flex-shrink: 0;
+    font-size: 0.8em;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    color: #888;
+}
+
+.dialogue-more {
+    text-align: center;
+    color: #999;
+    font-size: 0.9em;
+    padding: 6px 0;
+}
+
+/* ========== 按钮 ========== */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-large {
+    padding: 14px 32px;
+    font-size: 1.1em;
+    border-radius: 12px;
+    width: 100%;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85em;
+    background: #f0f0f0;
+    color: #555;
+}
+
+.generate-controls {
+    margin-bottom: 16px;
+}
+
+/* ========== 进度条 ========== */
+.progress-section {
+    margin-top: 16px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background: #e8e8e8;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+    width: 0;
+}
+
+.progress-text {
+    margin-top: 10px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.progress-hint {
+    margin-top: 6px;
+    font-size: 0.85em;
+    color: #999;
+}
+
+/* ========== 结果区 ========== */
+.result-section {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.result-section h3 {
+    color: #38a169;
+    margin-bottom: 16px;
+}
+
+.video-preview {
+    width: 100%;
+    max-height: 500px;
+    border-radius: 12px;
+    background: black;
+    margin-bottom: 16px;
+}
+
+.result-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* ========== 错误区 ========== */
+.error-section {
+    margin-top: 16px;
+    background: #fff5f5;
+    border: 1px solid #feb2b2;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.error-section h3 {
+    color: #c53030;
+    margin-bottom: 8px;
+}
+
+.error-section p {
+    color: #742a2a;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 1024px) {
+    .upload-grid-5 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .upload-grid,
+    .upload-grid-5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .script-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .upload-grid,
+    .upload-grid-5 {
+        grid-template-columns: 1fr;
+    }
+}
